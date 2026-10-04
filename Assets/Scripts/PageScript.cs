@@ -2,6 +2,7 @@ using System.Collections;
 using System.Collections.Generic;
 using TMPro;
 using UnityEngine;
+using UnityEngine.InputSystem;
 
 public class PageScript : MonoBehaviour
 {
@@ -15,11 +16,41 @@ public class PageScript : MonoBehaviour
     private int pageMin = 1;
     private int pageMax = 2;
     private bool isBookOpen = false;
+    InputAction clickAction;
+    private Vector2 previousMousePosition;
+    private Vector2 currentMousePosition;
+    private Vector2 bookStartPosition;
 
     private void Awake()
     {
+        bookStartPosition = book.transform.position;
         openAndCloseButtonText = openAndCloseButton.GetComponentInChildren<TMP_Text>();
+        clickAction = InputSystem.actions.FindAction("Interact");
+        previousMousePosition = new Vector2(0, 0);
     }
+
+    private void Update()
+    {
+        currentMousePosition = Input.mousePosition;
+        /*
+        float num1 = previousMousePosition.x + currentMousePosition.x;
+        float num2 = previousMousePosition.y + currentMousePosition.y;
+        float num3 = book.transform.position.x + num1;
+        float num4 = book.transform.position.y + num2;
+        */
+        Vector2 mousePos = Input.mousePosition;
+        float num1 = mousePos.x - previousMousePosition.x;
+        float num2 = mousePos.y - previousMousePosition.y;
+        float num3 = book.transform.position.x + num1;
+        float num4 = book.transform.position.y + num2;
+        Vector2 bookPos = new Vector2(num3, num4);
+        if (clickAction.IsPressed())
+        {
+            book.transform.position = new Vector3(bookPos.x, bookPos.y, book.transform.position.z);
+        }
+        previousMousePosition = Input.mousePosition;
+    }
+
     public void NextPage()
     {
         Debug.Log("Next Page");
@@ -73,6 +104,8 @@ public class PageScript : MonoBehaviour
 
     public void OpenAndCloseBook()
     {
+        book.transform.position = bookStartPosition;
+        //book.anchoredPosition = new Vector2(0, 0);
         if (!isBookOpen)
         {
             isBookOpen = true;
