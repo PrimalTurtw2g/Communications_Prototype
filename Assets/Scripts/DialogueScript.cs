@@ -517,7 +517,7 @@ public class DialogueScript : MonoBehaviour
         timerBoxObject.SetActive(true);
         if (!isTimerActive)
         {
-            StartCoroutine(Timer(600));
+            StartCoroutine(Timer(1000));
         }
         isTimerActive = true;
         bookButton.SetActive(true);
