@@ -14,15 +14,18 @@ public class PageScript : MonoBehaviour
     private TMP_Text openAndCloseButtonText;
     private int pageNum = 1;
     private int pageMin = 1;
-    private int pageMax = 2;
+    private int pageMax = 3;
     private bool isBookOpen = false;
     InputAction clickAction;
     private Vector2 previousMousePosition;
     private Vector2 currentMousePosition;
     private Vector2 bookStartPosition;
+    public GameObject soundManagerObject;
+    private AudioSource audioSource;
 
     private void Awake()
     {
+        audioSource = soundManagerObject.GetComponent<AudioSource>();
         bookStartPosition = book.transform.position;
         openAndCloseButtonText = openAndCloseButton.GetComponentInChildren<TMP_Text>();
         clickAction = InputSystem.actions.FindAction("Interact");
@@ -104,19 +107,32 @@ public class PageScript : MonoBehaviour
 
     public void OpenAndCloseBook()
     {
+        audioSource.Play();
         book.transform.position = bookStartPosition;
         //book.anchoredPosition = new Vector2(0, 0);
         if (!isBookOpen)
         {
             isBookOpen = true;
             book.SetActive(true);
+            openAndCloseButton.GetComponent<ButtonNameScript>().name = "Close Book";
             openAndCloseButtonText.text = "Close Book";
         }
         else if (isBookOpen)
         {
             isBookOpen = false;
             book.SetActive(false);
+            openAndCloseButton.GetComponent<ButtonNameScript>().name = "Open Book";
             openAndCloseButtonText.text = "Open Book";
         }
+    }
+
+    public void ScaleUpBook()
+    {
+        book.transform.localScale = new Vector3(book.transform.localScale.x + 0.1f, book.transform.localScale.y + 0.1f, book.transform.localScale.z + 0.1f);
+    }
+
+    public void ScaleDownBook()
+    {
+        book.transform.localScale = new Vector3(book.transform.localScale.x - 0.1f, book.transform.localScale.y - 0.1f, book.transform.localScale.z - 0.1f);
     }
 }

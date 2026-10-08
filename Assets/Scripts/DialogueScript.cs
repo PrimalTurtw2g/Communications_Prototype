@@ -12,10 +12,38 @@ public class DialogueScript : MonoBehaviour
     private string sampleText2b;
     private string sampleText3;
     private string sampleText3b;
+    private string corneliaText1;
+    private string corneliaText2;
+    private string corneliaText3;
+    private string corneliaText4;
+    private string corneliaText5;
+    private string corneliaText6;
+    private string corneliaText7;
+    private string corneliaText8;
+    private string corneliaText9;
+    private string corneliaText10;
+    private string corneliaText11;
+    private string corneliaText12;
+    private string corneliaText13;
+    private string morsecodeText1;
+    private string morsecodeText2;
+    private string morsecodeText3;
+    private string morsecodeText4;
+    private string morsecodeText5;
+    private string[] corneliaTextArray1;
+    private string[] corneliaTextArray2;
+    private string[] corneliaTextArray3;
+    private string[] corneliaTextArray4;
+    private string[][] corneliaTextArrayArray;
     private string[] sampleTextArray;
     private string[] sampleTextArray2;
     private string[] sampleTextArray3;
     private string[][] sampleTextArrayArray;
+    private string[] morsecodeTextArray1;
+    private string[] morsecodeTextArray2;
+    private string[] morsecodeTextArray3;
+    private string[][] morsecodeTextArrayArray;
+    private string[][][] textArrayArrayArray;
     private string[] loopArray;
     private int loopNum;
     private string displayText;
@@ -25,11 +53,17 @@ public class DialogueScript : MonoBehaviour
     public GameObject bookButton;
     public GameObject bookObject;
     public GameObject backgroundObject;
+    public GameObject npc0Object;
     public GameObject npc1Object;
+    public GameObject npc2Object;
+    public GameObject[] npcObjectArray;
     public GameObject option1Button;
     public GameObject option2Button;
     public GameObject option3Button;
     public SpriteRenderer spriteRenderer;
+    public SpriteRenderer spriteRenderer2;
+    public SpriteRenderer spriteRenderer3;
+    public SpriteRenderer[] spriteRendererArray;
     public GameObject startButton;
     public GameObject optionsPanel;
     public GameObject timerObject;
@@ -40,7 +74,17 @@ public class DialogueScript : MonoBehaviour
     private option[] option2Array = new option[3];
     private option[] option3Array = new option[3];
     private option[][] optionsArrayArray = new option[3][];
+    private option[] corneliaOption1Array = new option[3];
+    private option[] corneliaOption2Array = new option[3];
+    private option[] corneliaOption3Array = new option[3];
+    private option[][] corneliaOptionArrayArray = new option[3][];
+    private option[] morsecodeOption1Array = new option[3];
+    private option[] morsecodeOption2Array = new option[3];
+    private option[] morsecodeOption3Array = new option[3];
+    private option[][] morsecodeOptionArrayArray = new option[3][];
+    private option[][][] optionArrayArrayArray = new option[4][][];
     private int npcNum = 0;
+    private int roundNum = 0;
     private int score = 0;
     public int timeNum;
     public GameObject finishObject;
@@ -57,9 +101,20 @@ public class DialogueScript : MonoBehaviour
     private bool textState;
     public TMP_FontAsset pixelFont;
     public TMP_FontAsset wingdingsFont;
+    public TMP_FontAsset morsecodeFont;
     public GameObject nextTextButton;
     public GameObject previousTextButton;
     public GameObject npcNameBox;
+    private bool isTimerActive;
+    public GameObject soundManagerObject;
+    private AudioSource buttonAudioSource;
+    public GameObject soundManagerObject2;
+    private AudioSource buttonAudioSource2;
+    public Animator corneliaAnimator;
+    public Animator wingdingsAnimator;
+    public Animator morsecodeAnimator;
+    public Animator[] animatorArray;
+    public GameObject polycule;
     public struct characterStruct
     {
         public GameObject characterObject;
@@ -74,11 +129,46 @@ public class DialogueScript : MonoBehaviour
     // Start is called before the first frame update
     void Awake()
     {
+        animatorArray = new Animator[3];
+        animatorArray[0] = corneliaAnimator;
+        animatorArray[1] = wingdingsAnimator;
+        animatorArray[2] = morsecodeAnimator;
+        buttonAudioSource = soundManagerObject.GetComponent<AudioSource>();
+        buttonAudioSource2 = soundManagerObject2.GetComponent<AudioSource>();
+        npcObjectArray = new GameObject[3];
+        npcObjectArray[0] = npc0Object;
+        npcObjectArray[1] = npc1Object;
+        npcObjectArray[2] = npc2Object;
+        spriteRenderer = npc0Object.GetComponent<SpriteRenderer>();
+        spriteRenderer2 = npc1Object.GetComponent<SpriteRenderer>();
+        spriteRenderer3 = npc2Object.GetComponent<SpriteRenderer>();
+        spriteRendererArray = new SpriteRenderer[3];
+        spriteRendererArray[0] = spriteRenderer;
+        spriteRendererArray[1] = spriteRenderer2;
+        spriteRendererArray[2] = spriteRenderer3;
         sampleText = "hi, i’m wenda.. nice to meet you. sorry i am a bit flushed, i just ran here straight from work! so… do you have a job?";
         sampleText2 = "nice. i'm working an internship right now. takes up a lot of my time but it’s worth it.";
         sampleText2b = "whenever i have time off i just chill with my cat, she’s the best. do you like cats?";
         sampleText3  = "gemini! yeah she’s the best. we spend most our evenings watching late night tv, popcorn and hot whiskey…";
         sampleText3b = "calms me down after a long day. how do you spend your evenings?";
+        corneliaText1 = "Oh, hey there! First time being here?";
+        corneliaText2 = "Yeah, I guessed that, you just have that look about you.";
+        corneliaText3 = "This speed date night might be a little different to the ones you're used to. ";
+        corneliaText4 = "Every date you're sat with will be speaking in a different language.";
+        corneliaText5 = "Nothing you can’t work out though! That’s the point, y’know, meet some… interesting individuals!";
+        corneliaText6 = "And you look like a quick learner.";
+        corneliaText7 = "Here, I can introduce you to how this usually goes down. I’ll be your first date! Lucky you, huh?";
+        corneliaText8 = "Don’t be nervous, have this notebook, and you’ll get on just fine! ";
+        corneliaText9 = "Just answer my questions and we can get to know each other! I’ll try go easy.";
+        corneliaText10 = "(Each question you are presented has one correct option, decipher them and select the right one! Or else you fail the date and move on to the next)";
+        corneliaText11 = "Pb qdph lv Fruqhold. L kdyh ehhq krvwlqj wklv vshhg gdwlqj hyhqw hyhub bhdu iru wkuhh bhduv! Gr brx olnh wkh yhqxh?";
+        corneliaText12 = "Jrrg wr khdu. Pb dxqw rzqv wkh sodfh, vr vkh zrxog eh kdssb wr khdu wkdw. Vr, duh brx vlqjoh?";
+        corneliaText13 = "Zkdw d shuihfw sodfh iru brx wr eh dw wkhq! Brx’uh suhwwb jrrg dw wklv, L’p lpsuhvvhg. L wklqn brx duh uhdgb wr jr, odvw txhvwlrq… zloo brx exb ph d gulqn iru ehlqj vxfk d jrrg krvw? (dqg gdwh!)";
+        morsecodeText1 = "hi. the name is maurice. i study music, currently in a band. we play gigs now and then. are you into music?";
+        morsecodeText2 = "good. its a dealbreaker for me if not. my total passion is music, that’s why i moved here,";
+        morsecodeText3 = " the music scene is so diverse. do you have any hobbies or passions?";
+        morsecodeText4 = "cool, im not one to stay at home often, i try to spend my weekends going club to club.";
+        morsecodeText5 = "the nightlife here is pretty vibrant, i know some good spots too, i could show you if you’re into that?";
         npc1response1a = "I'm not a fan of Solomon. I hate chess";
         npc1response2a = "I would love to have tea with her and hear her stories!";
         npc1response3a = "Rat King is overrated. I don't get the hype.";
@@ -90,6 +180,28 @@ public class DialogueScript : MonoBehaviour
         npc1responseTimeoutArray = new string[] { npc1responseTimeout };
         characterStruct morsecodeNPC = ConstructNPC(npc1response1array, npc1response2array, npc1response3array, npc1responseTimeoutArray);
         npcArray[0] = morsecodeNPC;
+        corneliaTextArray1 = new string[10];
+        corneliaTextArray2 = new string[1];
+        corneliaTextArray3 = new string[1];
+        corneliaTextArray4 = new string[1];
+        corneliaTextArrayArray = new string[4][];
+        corneliaTextArrayArray[0] = corneliaTextArray1;
+        corneliaTextArrayArray[1] = corneliaTextArray2;
+        corneliaTextArrayArray[2] = corneliaTextArray3;
+        corneliaTextArrayArray[3] = corneliaTextArray4;
+        corneliaTextArray1[0] = corneliaText1;
+        corneliaTextArray1[1] = corneliaText2;
+        corneliaTextArray1[2] = corneliaText3;
+        corneliaTextArray1[3] = corneliaText4;
+        corneliaTextArray1[4] = corneliaText5;
+        corneliaTextArray1[5] = corneliaText6;
+        corneliaTextArray1[6] = corneliaText7;
+        corneliaTextArray1[7] = corneliaText8;
+        corneliaTextArray1[8] = corneliaText9;
+        corneliaTextArray1[9] = corneliaText10;
+        corneliaTextArray2[0] = corneliaText11;
+        corneliaTextArray3[0] = corneliaText12;
+        corneliaTextArray4[0] = corneliaText13;
         sampleTextArray = new string[1];
         sampleTextArray2 = new string[2];
         sampleTextArray3 = new string[2];
@@ -102,12 +214,27 @@ public class DialogueScript : MonoBehaviour
         sampleTextArrayArray[0] = sampleTextArray;
         sampleTextArrayArray[1] = sampleTextArray2;
         sampleTextArrayArray[2] = sampleTextArray3;
+        morsecodeTextArray1 = new string[1];
+        morsecodeTextArray2 = new string[2];
+        morsecodeTextArray3 = new string[2];
+        morsecodeTextArrayArray = new string[3][];
+        morsecodeTextArray1[0] = morsecodeText1;
+        morsecodeTextArray2[0] = morsecodeText2;
+        morsecodeTextArray2[1] = morsecodeText3;
+        morsecodeTextArray3[0] = morsecodeText4;
+        morsecodeTextArray3[1] = morsecodeText5;
+        morsecodeTextArrayArray[0] = morsecodeTextArray1;
+        morsecodeTextArrayArray[1] = morsecodeTextArray2;
+        morsecodeTextArrayArray[2] = morsecodeTextArray3;
+        textArrayArrayArray = new string[3][][];
+        textArrayArrayArray[0] = corneliaTextArrayArray;
+        textArrayArrayArray[1] = sampleTextArrayArray;
+        textArrayArrayArray[2] = morsecodeTextArrayArray;
         clickAction = InputSystem.actions.FindAction("Interact");
         loopNum = 0;
-        spriteRenderer = npc1Object.GetComponent<SpriteRenderer>();
         option npc1option1 = ConstructOption(false, "chat what is a job?");
         option1Array[0] = npc1option1;
-        option npc1option2 = ConstructOption(true, "i work part-time yeah!");
+        option npc1option2 = ConstructOption(true, "i work part time yeah!");
         option1Array[1] = npc1option2;
         option npc1option3 = ConstructOption(false, "i work with your mom lol");
         option1Array[2] = npc1option3;
@@ -123,10 +250,54 @@ public class DialogueScript : MonoBehaviour
         option3Array[1] = npc3option2;
         option npc3option3 = ConstructOption(false, "club, another club, bus, no sleep");
         option3Array[2] = npc3option3;
-
         optionsArrayArray[0] = option1Array;
         optionsArrayArray[1] = option2Array;
         optionsArrayArray[2] = option3Array;
+        option cornelia1option1 = ConstructOption(false, "Just speak English??");
+        corneliaOption1Array[0] = cornelia1option1;
+        option cornelia1option2 = ConstructOption(true, "Bhv");
+        corneliaOption1Array[1] = cornelia1option2;
+        option cornelia1option3 = ConstructOption(false, "Qr");
+        corneliaOption1Array[2] = cornelia1option3;
+        option cornelia2option1 = ConstructOption(false, "I don’t get this at all.");
+        corneliaOption2Array[0] = cornelia2option1;
+        option cornelia2option2 = ConstructOption(true, "Bhv. L dp yhub, yhub vlqjoh.");
+        corneliaOption2Array[1] = cornelia2option2;
+        option cornelia2option3 = ConstructOption(false, "L dfwxdoob kdyh d zlih zdlwlqj dw krph iru ph.");
+        corneliaOption2Array[2] = cornelia2option3;
+        option cornelia3option1 = ConstructOption(false, "Rn L’p ilqlvkhg zlwk brx, qhaw gdwh zdlwhu! ");
+        corneliaOption3Array[0] = cornelia3option1;
+        option cornelia3option2 = ConstructOption(true, "L zloo. L jxhvv… ");
+        corneliaOption3Array[1] = cornelia3option2;
+        option cornelia3option3 = ConstructOption(false, "L zloo qrw…");
+        corneliaOption3Array[2] = cornelia3option3;
+        corneliaOptionArrayArray[0] = corneliaOption1Array;
+        corneliaOptionArrayArray[1] = corneliaOption2Array;
+        corneliaOptionArrayArray[2] = corneliaOption3Array;
+        option morsecode1option1 = ConstructOption(true, "i like listening to music");
+        morsecodeOption1Array[0] = morsecode1option1;
+        option morsecode1option2 = ConstructOption(false, "i have no big interest to be honest");
+        morsecodeOption1Array[1] = morsecode1option2;
+        option morsecode1option3 = ConstructOption(false, "i like white noise and that’s about it");
+        morsecodeOption1Array[2] = morsecode1option3;
+        option morsecode2option1 = ConstructOption(false, "yeah, like doing your mom");
+        morsecodeOption2Array[0] = morsecode2option1;
+        option morsecode2option2 = ConstructOption(true, "i do, playing video games is up there.");
+        morsecodeOption2Array[1] = morsecode2option2;
+        option morsecode2option3 = ConstructOption(false, "you sound like a pretentious ass");
+        morsecodeOption2Array[2] = morsecode2option3;
+        option morsecode3option1 = ConstructOption(false, "that will cut into my bedtime");
+        morsecodeOption3Array[0] = morsecode3option1;
+        option morsecode3option2 = ConstructOption(false, "sounds like a headache waiting to happen");
+        morsecodeOption3Array[1] = morsecode3option2;
+        option morsecode3option3 = ConstructOption(true, "sounds like a good time");
+        morsecodeOption3Array[2] = morsecode3option3;
+        morsecodeOptionArrayArray[0] = morsecodeOption1Array;
+        morsecodeOptionArrayArray[1] = morsecodeOption2Array;
+        morsecodeOptionArrayArray[2] = morsecodeOption3Array;
+        optionArrayArrayArray[1] = corneliaOptionArrayArray;
+        optionArrayArrayArray[2] = optionsArrayArray;
+        optionArrayArrayArray[3] = morsecodeOptionArrayArray;
     }
 
     // Update is called once per frame
@@ -141,18 +312,21 @@ public class DialogueScript : MonoBehaviour
 
     public void StartGame()
     {
+        buttonAudioSource.Play();
+        buttonAudioSource2.Play();
         StartCoroutine(Game(1f));
     }
 
     IEnumerator Game(float waitTime)
     {
         startButton.SetActive(false);
+        //StartCoroutine(Timer(10));
         for (int i = 0; i < (waitTime * 100); i++)
         {
             yield return new WaitForSeconds(0.01f);
         }
         Debug.Log("Game started");
-        StartCoroutine(FadeNPC(1f, 0.01f, 0f, 1f));
+        StartCoroutine(FadeNPC(1f, 0.01f, 0f, 1f, npcObjectArray[roundNum], roundNum));
     }
 
     public void SpawmNPC()
@@ -160,28 +334,65 @@ public class DialogueScript : MonoBehaviour
 
     }
 
-    IEnumerator FadeNPC(float waitTime, float incrementNum, float startNum, float endNum)
+    IEnumerator FadeNPC(float waitTime, float incrementNum, float startNum, float endNum, GameObject npcObject, int roundNumber)
     {
+        Debug.Log("Fading NPC");
+        Debug.Log("roundNumber: " + roundNumber);
+        if (startNum == 0f)
+        {
+            npcObjectArray[roundNumber].SetActive(true);
+        }
         float colourNum = startNum;
         //Debug.Log(spriteRenderer.color);
         for (int i = 0; i < 100; i++)
         {
-            spriteRenderer.color = new Color(255, 255, 255, colourNum);
+            spriteRendererArray[roundNumber].color = new Color(255, 255, 255, colourNum);
             colourNum = colourNum + incrementNum;
             yield return new WaitForSeconds(0.005f);
         }
-        spriteRenderer.color = new Color(255, 255, 255, endNum);
+        spriteRendererArray[roundNumber].color = new Color(255, 255, 255, endNum);
+        if (startNum == 1f)
+        {
+            npcObjectArray[roundNumber].SetActive(false);
+        }
         for (int i = 0; i < (waitTime * 100); i++)
         {
             yield return new WaitForSeconds(0.01f);
         }
-        if (npcNum < 3)
+        //Debug.Log("HHHHHHHHHHHHHHHHHHHHHHHH" + roundNumber + "HHHH" + startNum);
+        if (roundNumber < 1 && startNum == 0f)
+        {
+            Debug.Log("Pixel Font");
+            npcNameBox.SetActive(true);
+            npcNameBox.GetComponentInChildren<TMP_Text>().text = "Cornelia";
+            textObject.GetComponent<TMP_Text>().font = pixelFont;
+            StartCoroutine(TextAnimation(textArrayArrayArray[roundNumber][npcNum], false));
+        }
+        else if (roundNumber < 2 && startNum == 0f)
         {
             npcNameBox.SetActive(true);
             textObject.GetComponent<TMP_Text>().font = wingdingsFont;
-            StartCoroutine(TextAnimation(sampleTextArray, false));
+            option1Button.GetComponentInChildren<TMP_Text>().font = wingdingsFont;
+            option2Button.GetComponentInChildren<TMP_Text>().font = wingdingsFont;
+            option3Button.GetComponentInChildren<TMP_Text>().font = wingdingsFont;
+            npcNameBox.GetComponentInChildren<TMP_Text>().text = "Wenda";
+            StartCoroutine(TextAnimation(textArrayArrayArray[roundNumber][npcNum], false));
         }
-        else if (npcNum >= 3)
+        else if (roundNumber < 3 && startNum == 0f)
+        {
+            npcNameBox.SetActive(true);
+            textObject.GetComponent<TMP_Text>().font = morsecodeFont;
+            option1Button.GetComponentInChildren<TMP_Text>().font = morsecodeFont;
+            option2Button.GetComponentInChildren<TMP_Text>().font = morsecodeFont;
+            option3Button.GetComponentInChildren<TMP_Text>().font = morsecodeFont;
+            npcNameBox.GetComponentInChildren<TMP_Text>().text = "Maurice";
+            StartCoroutine(TextAnimation(textArrayArrayArray[roundNumber][npcNum], false));
+        }
+        else if (startNum == 1f)
+        {
+            StartCoroutine(FadeNPC(1f, 0.01f, 0f, 1f, npcObjectArray[roundNum], roundNum));
+        }
+        else if (roundNumber >= 3)
         {
             FinishGame();
         }
@@ -189,12 +400,20 @@ public class DialogueScript : MonoBehaviour
 
     public void FinishGame()
     {
-        TMP_Text[] finishText = finishObject.GetComponentsInChildren<TMP_Text>();
-        finishText[1].text = "You got " + score + " out of 1\n" +
-            "dates successful!";
         StopCoroutine(Timer(0));
         timerBoxObject.SetActive(false);
-        finishObject.SetActive(true);
+        if (score == 0)
+        {
+            polycule.SetActive(true);
+        }
+        else
+        {
+            TMP_Text[] finishText = finishObject.GetComponentsInChildren<TMP_Text>();
+            finishText[1].text = "You got " + score + " out of 3\n" +
+                "dates successful!";
+            finishObject.SetActive(true);
+        }
+        
     }
 
     IEnumerator SlideOptions(bool isVisible)
@@ -214,10 +433,22 @@ public class DialogueScript : MonoBehaviour
         {
             //optionsPanel.transform.position = new Vector3(transform.position.x + 3, transform.position.y, transform.position.z);
             optionsPanelRect.anchoredPosition = new Vector2(optionsPanelRect.anchoredPosition.x - (num2 * num), optionsPanelRect.anchoredPosition.y);
-            npc1Object.transform.position = new Vector2(npc1Object.transform.position.x - ((num2 * num) / 80), npc1Object.transform.position.y);
+            //Debug.Log("roundNum: " + roundNum);
+            npcObjectArray[roundNum].transform.position = new Vector2(npcObjectArray[roundNum].transform.position.x - ((num2 * num) / 80), npcObjectArray[roundNum].transform.position.y);
             backgroundObject.transform.position = new Vector3(backgroundObject.transform.position.x - ((num2 * num) / 80), backgroundObject.transform.position.y, backgroundObject.transform.position.z);
             num2 = (num2 - 0.012f) * 0.975f;
             yield return new WaitForSeconds(0.0025f);
+        }
+        if (npcNum == 4)
+        {
+            textObject.GetComponent<TMP_Text>().text = "";
+            StartCoroutine(FadeNPC(1f, -0.01f, 1f, 0f, npcObjectArray[roundNum], roundNum));
+            roundNum++;
+            npcNum = 0;
+            if (roundNum == 3)
+            {
+                FinishGame();
+            }
         }
         if (isVisible)
         {
@@ -240,8 +471,23 @@ public class DialogueScript : MonoBehaviour
         if (textIsFinished)
         {
             textIsFinished = false;
-            loopArray = sampleTextArrayArray[npcNum];
+            //loopArray = sampleTextArrayArray[npcNum];
             textState = false;
+            //Debug.Log(loopNum);
+            if (loopNum > 9)
+            {
+                Debug.Log("loopNum 10");
+                npcNum++;
+                loopNum = 0;
+            }
+            int tempNum = npcNum;
+            if (roundNum > 0 && npcNum > 0)
+            {
+                tempNum = npcNum - 1;
+            }
+            loopArray = textArrayArrayArray[roundNum][tempNum];
+            Debug.Log("roundNum: " + roundNum);
+            Debug.Log("npcNum: " + npcNum);
             StartCoroutine(TextAnimation(loopArray, textState));
         }
     }
@@ -255,19 +501,40 @@ public class DialogueScript : MonoBehaviour
     public void EndDialogue()
     {
         timeActive = true;
-        previousTextButton.SetActive(true);
-        //StartCoroutine(Timer(300));
-        timeNum = 300;
-        timerObject.SetActive(true);
+        int tempNum = roundNum;
+        if (roundNum > 1)
+        {
+            tempNum = roundNum - 1;
+        }
+        Debug.Log("tempNum: " + tempNum);
+        Debug.Log("roundNum: " + roundNum);
+        Debug.Log("npcNum: " + npcNum);
+        if (textArrayArrayArray[tempNum + 1][npcNum - 1].Length > 1 && roundNum > 0)
+        {
+            previousTextButton.SetActive(true);
+        }
+        timeNum = 10;
+        timerBoxObject.SetActive(true);
+        if (!isTimerActive)
+        {
+            StartCoroutine(Timer(600));
+        }
+        isTimerActive = true;
         bookButton.SetActive(true);
         loopNum = 0;
     }
 
     public void NextText()
     {
-        if (textObject.GetComponent<TMP_Text>().text == sampleTextArrayArray[npcNum][0])
+        buttonAudioSource.Play();
+        int tempNum = npcNum;
+        if (roundNum > 0)
         {
-            textObject.GetComponent<TMP_Text>().text = sampleTextArrayArray[npcNum][1];
+            tempNum = npcNum - 1;
+        }
+        if (textObject.GetComponent<TMP_Text>().text == textArrayArrayArray[roundNum][tempNum][0])
+        {
+            textObject.GetComponent<TMP_Text>().text = textArrayArrayArray[roundNum][tempNum][1];
             previousTextButton.SetActive(true);
             nextTextButton.SetActive(false);
         }
@@ -275,9 +542,22 @@ public class DialogueScript : MonoBehaviour
 
     public void PreviousText()
     {
-        if (textObject.GetComponent<TMP_Text>().text == sampleTextArrayArray[npcNum][1])
+        buttonAudioSource.Play();
+        Debug.Log("roundNum: " + roundNum);
+        Debug.Log("npcNum: " + npcNum);
+        /*
+        Debug.Log(textArrayArrayArray[roundNum]);
+        Debug.Log(textArrayArrayArray[roundNum][npcNum]);
+        Debug.Log(textArrayArrayArray[roundNum][npcNum][1]);
+        */
+        int tempNum = npcNum;
+        if (roundNum > 0)
         {
-            textObject.GetComponent<TMP_Text>().text = sampleTextArrayArray[npcNum][0];
+            tempNum = npcNum - 1;
+        }
+        if (textObject.GetComponent<TMP_Text>().text == textArrayArrayArray[roundNum][tempNum][1])
+        {
+            textObject.GetComponent<TMP_Text>().text = textArrayArrayArray[roundNum][tempNum][0];
             previousTextButton.SetActive(false);
             nextTextButton.SetActive(true);
         }
@@ -285,21 +565,18 @@ public class DialogueScript : MonoBehaviour
 
     public void NextDialogue()
     {
-        StartCoroutine(TextAnimation(sampleTextArray, false));
+        StartCoroutine(TextAnimation(textArrayArrayArray[roundNum][npcNum], false));
     }
 
     // This numerator will take in an array of strings. It will loop each ""time for each string. Only when the last string is finished printing will the buttons re-enable.
     IEnumerator TextAnimation(string[] stringArray, bool isTalking)
     {
         textState = isTalking;
-        Debug.Log("isTalking: " + isTalking);
+        //Debug.Log("isTalking: " + isTalking);
         textIsFinished = false;
         loopArray = stringArray;
         displayText = "";
         textObject.GetComponent<TMP_Text>().text = displayText;
-        //Debug.Log(stringArray);
-        //Debug.Log(loopNum);
-        
         if (loopNum < stringArray.Length)
         {
             for (int i = 0; i < stringArray[loopNum].Length; i++)
@@ -310,22 +587,43 @@ public class DialogueScript : MonoBehaviour
             }
             textIsFinished = true;
             loopNum++;
+            //Debug.Log(loopNum);
+            //Debug.Log(stringArray.Length);
         }
-        else if (loopNum == stringArray.Length)
+        else if (loopNum == stringArray.Length && stringArray.Length < 6)
         {
             Debug.Log("isTalking: " + isTalking);
             if (!isTalking)
             {
-                /*
-                option1Button.GetComponentInChildren<TMP_Text>().text = option1Array[0].optionText;
-                option2Button.GetComponentInChildren<TMP_Text>().text = option1Array[1].optionText;
-                option3Button.GetComponentInChildren<TMP_Text>().text = option1Array[2].optionText;
-                */
-                option1Button.GetComponentInChildren<TMP_Text>().text = optionsArrayArray[npcNum][0].optionText;
-                option2Button.GetComponentInChildren<TMP_Text>().text = optionsArrayArray[npcNum][1].optionText;
-                option3Button.GetComponentInChildren<TMP_Text>().text = optionsArrayArray[npcNum][2].optionText;
-                textObject.GetComponent<TMP_Text>().text = sampleTextArrayArray[npcNum][sampleTextArrayArray[npcNum].Length - 1];
-                StartCoroutine(SlideOptions(false));
+                if (npcNum == 0)
+                {
+                    Debug.Log("npcNum is Zero");
+                    npcNum++;
+                }
+                option1Button.GetComponentInChildren<ButtonNameScript>().name = optionArrayArrayArray[roundNum + 1][npcNum - 1][0].optionText;
+                option1Button.GetComponentInChildren<TMP_Text>().text = optionArrayArrayArray[roundNum + 1][npcNum - 1][0].optionText;
+                option2Button.GetComponentInChildren<ButtonNameScript>().name = optionArrayArrayArray[roundNum + 1][npcNum - 1][1].optionText;
+                option2Button.GetComponentInChildren<TMP_Text>().text = optionArrayArrayArray[roundNum + 1][npcNum - 1][1].optionText;
+                option3Button.GetComponentInChildren<ButtonNameScript>().name = optionArrayArrayArray[roundNum + 1][npcNum - 1][2].optionText;
+                option3Button.GetComponentInChildren<TMP_Text>().text = optionArrayArrayArray[roundNum + 1][npcNum - 1][2].optionText;
+                //textObject.GetComponent<TMP_Text>().text = sampleTextArrayArray[npcNum][sampleTextArrayArray[npcNum].Length - 1];
+                if (roundNum == 0 && npcNum == 0)
+                {
+                    //npcNum++;
+                }
+                else
+                {
+                    int tempNum = npcNum;
+                    if (roundNum > 0)
+                    {
+                        tempNum = npcNum - 1;
+                    }
+                    Debug.Log("Start round");
+                    Debug.Log("npcNum: " + npcNum);
+                    Debug.Log("roundNum: " + roundNum);
+                    textObject.GetComponent<TMP_Text>().text = textArrayArrayArray[roundNum][tempNum][textArrayArrayArray[roundNum][tempNum].Length - 1];
+                    StartCoroutine(SlideOptions(false));
+                }
             }
             else if (isTalking)
             {
@@ -355,6 +653,7 @@ public class DialogueScript : MonoBehaviour
 
     public void CheckOptions()
     {
+        buttonAudioSource.Play();
         bookObject.SetActive(false);
         previousTextButton.SetActive(false);
         nextTextButton.SetActive(false);
@@ -363,31 +662,48 @@ public class DialogueScript : MonoBehaviour
         timerBoxObject.SetActive(false);
         Debug.Log("Check Options");
         Debug.Log("optionNum: " + optionNum);
-        //textObject.GetComponent<TMP_Text>().font = pixelFont;
-        //StartCoroutine(TextAnimation(npcArray[npcNum].responseArray[optionNum], true));
         if (optionNum == 3)
         {
 
         }
-        else if (optionsArrayArray[npcNum][optionNum].isCorrect == false)
+        else if (optionArrayArrayArray[roundNum + 1][npcNum - 1][optionNum].isCorrect == false)
         {
-            FinishGame();
+            animatorArray[roundNum].SetTrigger("Angry");
+            //FinishGame();
+            //StartCoroutine(FadeNPC(1f, -0.01f, 1f, 0f, npcObjectArray[roundNum], roundNum));
+            //roundNum++;
+            npcNum = 4;
+            StartCoroutine(SlideOptions(true));
         }
-        else if (optionsArrayArray[npcNum][optionNum].isCorrect == true)
+        else if (optionArrayArrayArray[roundNum + 1][npcNum - 1][optionNum].isCorrect == true)
         {
             StartCoroutine(SlideOptions(true));
             npcNum++;
-            if (npcNum == 3)
+            if (npcNum == 4)
             {
                 score++;
+            }
+            Debug.Log("npcNum: " + npcNum);
+            Debug.Log("roundNum: " + roundNum);
+            if (roundNum == 2 && npcNum == 4)
+            {
                 FinishGame();
+            }
+            else if (npcNum == 4)
+            {
+                Debug.Log("npcNum: " + npcNum);
             }
             else
             {
-                StartCoroutine(TextAnimation(sampleTextArrayArray[npcNum], true));
-                //score++;
+                int tempNum = npcNum;
+                if (roundNum > 0 && npcNum > 0)
+                {
+                    tempNum = npcNum - 1;
+                }
+                StartCoroutine(TextAnimation(textArrayArrayArray[roundNum][tempNum], true));
             }
         }
+        Debug.Log("roundNum: " + roundNum);
     }
     public characterStruct ConstructNPC(string[] stringArray1, string[] stringArray2, string[] stringArray3, string[] stringArray4)
     {
@@ -425,7 +741,7 @@ public class DialogueScript : MonoBehaviour
         {
             for (int timeNum = time; timeNum >= 0; timeNum--)
             {
-                Debug.Log("Time: " + timeNum);
+                //Debug.Log("Time: " + timeNum);
                 if (timeNum != 0)
                 {
                     timerObject.GetComponent<TMP_Text>().text = "Time: " + timeNum;
@@ -434,8 +750,9 @@ public class DialogueScript : MonoBehaviour
                 //Debug.Log("Time passed");
                 else if (timeNum == 0)
                 {
-                    optionNum = 3;
-                    CheckOptions();
+                    //optionNum = 3;
+                    //CheckOptions();
+                    FinishGame();
                 }
             }
         }
