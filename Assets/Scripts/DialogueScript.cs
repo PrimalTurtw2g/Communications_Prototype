@@ -7,6 +7,7 @@ using UnityEngine.InputSystem;
 
 public class DialogueScript : MonoBehaviour
 {
+    //public int inputFieldNum = 0;
     private string sampleText;
     private string sampleText2;
     private string sampleText2b;
@@ -653,6 +654,7 @@ public class DialogueScript : MonoBehaviour
 
     public void CheckOptions()
     {
+        //inputFieldNum++;
         buttonAudioSource.Play();
         bookObject.SetActive(false);
         previousTextButton.SetActive(false);
