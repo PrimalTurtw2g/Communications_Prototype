@@ -7,7 +7,52 @@ using UnityEngine.InputSystem;
 
 public class DialogueScript : MonoBehaviour
 {
+    private int[] timer1Array = new int[3];
+    private int[] timer2Array = new int[3];
+    private int[] timer3Array = new int[3];
+    public int[][] timerArrayArray = new int[3][];
+    private int timerAmount;
+
     //public int inputFieldNum = 0;
+    private bool quickText = false;
+    private int clickBufferInt = 0;
+    private bool clickReady = false;
+    private bool stopTimer = false;
+
+    public GameObject button1_1;
+    public GameObject button1_2;
+    public GameObject button1_3;
+    public GameObject button2_1;
+    public GameObject button2_2;
+    public GameObject button2_3;
+    public GameObject button3_1;
+    public GameObject button3_2;
+    public GameObject button3_3;
+    public GameObject button1;
+    public GameObject button2;
+    public GameObject button3;
+    public GameObject[] button1Array = new GameObject[3];
+    public GameObject[] button2Array = new GameObject[3];
+    public GameObject[] button3Array = new GameObject[3];
+    public GameObject[][] buttonArrayArray = new GameObject[3][];
+
+    public GameObject highlight1_1;
+    public GameObject highlight1_2;
+    public GameObject highlight1_3;
+    public GameObject highlight2_1;
+    public GameObject highlight2_2;
+    public GameObject highlight2_3;
+    public GameObject highlight3_1;
+    public GameObject highlight3_2;
+    public GameObject highlight3_3;
+    public GameObject highlight1;
+    public GameObject highlight2;
+    public GameObject highlight3;
+    public GameObject[] highlight1Array = new GameObject[3];
+    public GameObject[] highlight2Array = new GameObject[3];
+    public GameObject[] highlight3Array = new GameObject[3];
+    public GameObject[][] highlightArrayArray = new GameObject[3][];
+
     private string sampleText;
     private string sampleText2;
     private string sampleText2b;
@@ -130,6 +175,46 @@ public class DialogueScript : MonoBehaviour
     // Start is called before the first frame update
     void Awake()
     {
+        timer1Array[0] = 50;
+        timer1Array[1] = 100;
+        timer1Array[2] = 150;
+        timer2Array[0] = 50;
+        timer2Array[1] = 100;
+        timer2Array[2] = 150;
+        timer3Array[0] = 50;
+        timer3Array[1] = 100;
+        timer3Array[2] = 150;
+        timerArrayArray[0] = timer1Array;
+        timerArrayArray[1] = timer2Array;
+        timerArrayArray[2] = timer3Array;
+        //textIsFinished = true;
+
+        button1Array[0] = button1_1;
+        button1Array[1] = button1_2;
+        button1Array[2] = button1_3;
+        button2Array[0] = button2_1;
+        button2Array[1] = button2_2;
+        button2Array[2] = button2_3;
+        button3Array[0] = button3_1;
+        button3Array[1] = button3_2;
+        button3Array[2] = button3_3;
+        buttonArrayArray[0] = button1Array;
+        buttonArrayArray[1] = button2Array;
+        buttonArrayArray[2] = button3Array;
+
+        highlight1Array[0] = highlight1_1;
+        highlight1Array[1] = highlight1_2;
+        highlight1Array[2] = highlight1_3;
+        highlight2Array[0] = highlight2_1;
+        highlight2Array[1] = highlight2_2;
+        highlight2Array[2] = highlight2_3;
+        highlight3Array[0] = highlight3_1;
+        highlight3Array[1] = highlight3_2;
+        highlight3Array[2] = highlight3_3;
+        highlightArrayArray[0] = highlight1Array;
+        highlightArrayArray[1] = highlight2Array;
+        highlightArrayArray[2] = highlight3Array;
+
         animatorArray = new Animator[3];
         animatorArray[0] = corneliaAnimator;
         animatorArray[1] = wingdingsAnimator;
@@ -306,9 +391,27 @@ public class DialogueScript : MonoBehaviour
     {
         if (clickAction.IsPressed())
         {
-            //Debug.Log("Left click");
-            MouseClicked();
+            if (clickBufferInt == 0)
+            {
+                Debug.Log("Left click");
+                MouseClicked();
+                StartCoroutine(ClickBuffer());
+            }
+            else
+            {
+                clickBufferInt = 2;
+            }
         }
+    }
+
+    IEnumerator ClickBuffer()
+    {
+        for (clickBufferInt = 2; clickBufferInt > 0; clickBufferInt--)
+        {
+            //Debug.Log("clickBufferInt: " + clickBufferInt);
+            yield return new WaitForSeconds(0.01f);
+        }
+        clickBufferInt = 0;
     }
 
     public void StartGame()
@@ -321,7 +424,6 @@ public class DialogueScript : MonoBehaviour
     IEnumerator Game(float waitTime)
     {
         startButton.SetActive(false);
-        //StartCoroutine(Timer(10));
         for (int i = 0; i < (waitTime * 100); i++)
         {
             yield return new WaitForSeconds(0.01f);
@@ -343,6 +445,10 @@ public class DialogueScript : MonoBehaviour
         {
             npcObjectArray[roundNumber].SetActive(true);
         }
+        if (startNum == 1f)
+        {
+            npcNameBox.SetActive(false);
+        }
         float colourNum = startNum;
         //Debug.Log(spriteRenderer.color);
         for (int i = 0; i < 100; i++)
@@ -359,6 +465,10 @@ public class DialogueScript : MonoBehaviour
         for (int i = 0; i < (waitTime * 100); i++)
         {
             yield return new WaitForSeconds(0.01f);
+        }
+        if (startNum == 0f)
+        {
+            clickReady = true;
         }
         //Debug.Log("HHHHHHHHHHHHHHHHHHHHHHHH" + roundNumber + "HHHH" + startNum);
         if (roundNumber < 1 && startNum == 0f)
@@ -425,6 +535,7 @@ public class DialogueScript : MonoBehaviour
         if (!isVisible)
         {
             num = 1;
+            clickReady = false;
         }
         else if (isVisible)
         {
@@ -491,6 +602,11 @@ public class DialogueScript : MonoBehaviour
             Debug.Log("npcNum: " + npcNum);
             StartCoroutine(TextAnimation(loopArray, textState));
         }
+        else if (!textIsFinished && clickReady)
+        {
+            Debug.Log("quickText = true");
+            quickText = true;
+        }
     }
 
     public void StartDialogue()
@@ -501,6 +617,9 @@ public class DialogueScript : MonoBehaviour
 
     public void EndDialogue()
     {
+        Debug.Log("rrrrrrrrrrrrrrrrr: " + buttonArrayArray[roundNum][npcNum - 1]);
+        buttonArrayArray[roundNum][npcNum - 1].SetActive(true);
+        highlightArrayArray[roundNum][npcNum - 1].SetActive(true);
         timeActive = true;
         int tempNum = roundNum;
         if (roundNum > 1)
@@ -518,7 +637,10 @@ public class DialogueScript : MonoBehaviour
         timerBoxObject.SetActive(true);
         if (!isTimerActive)
         {
-            StartCoroutine(Timer(1000));
+            Debug.Log("Timer started");
+            Debug.Log("Timer this round: " + timerArrayArray[roundNum][npcNum - 1]);
+            StartCoroutine(Timer(timerArrayArray[roundNum][npcNum - 1]));
+            timerAmount = timerArrayArray[roundNum][npcNum - 1];
         }
         isTimerActive = true;
         bookButton.SetActive(true);
@@ -573,7 +695,7 @@ public class DialogueScript : MonoBehaviour
     IEnumerator TextAnimation(string[] stringArray, bool isTalking)
     {
         textState = isTalking;
-        //Debug.Log("isTalking: " + isTalking);
+        Debug.Log("isTalking: " + isTalking);
         textIsFinished = false;
         loopArray = stringArray;
         displayText = "";
@@ -582,6 +704,13 @@ public class DialogueScript : MonoBehaviour
         {
             for (int i = 0; i < stringArray[loopNum].Length; i++)
             {
+                if (quickText)
+                {
+                    displayText = stringArray[loopNum];
+                    textObject.GetComponent<TMP_Text>().text = displayText;
+                    quickText = false;
+                    break;
+                }
                 displayText = displayText + stringArray[loopNum][i];
                 textObject.GetComponent<TMP_Text>().text = displayText;
                 yield return new WaitForSeconds(0.025f);
@@ -607,7 +736,8 @@ public class DialogueScript : MonoBehaviour
                 option2Button.GetComponentInChildren<TMP_Text>().text = optionArrayArrayArray[roundNum + 1][npcNum - 1][1].optionText;
                 option3Button.GetComponentInChildren<ButtonNameScript>().name = optionArrayArrayArray[roundNum + 1][npcNum - 1][2].optionText;
                 option3Button.GetComponentInChildren<TMP_Text>().text = optionArrayArrayArray[roundNum + 1][npcNum - 1][2].optionText;
-                //textObject.GetComponent<TMP_Text>().text = sampleTextArrayArray[npcNum][sampleTextArrayArray[npcNum].Length - 1];
+                //textObject.GetComponent<TMP_Text>().text = sampleTextArrayArray[npcNum][sampleTextArrayArray[npcNum].Length - 1]
+
                 if (roundNum == 0 && npcNum == 0)
                 {
                     //npcNum++;
@@ -654,6 +784,11 @@ public class DialogueScript : MonoBehaviour
 
     public void CheckOptions()
     {
+        //StopCoroutine(Timer(10));
+        stopTimer = true;
+        isTimerActive = false;
+        buttonArrayArray[roundNum][npcNum - 1].SetActive(false);
+        highlightArrayArray[roundNum][npcNum - 1].SetActive(false);
         //inputFieldNum++;
         buttonAudioSource.Play();
         bookObject.SetActive(false);
@@ -666,7 +801,10 @@ public class DialogueScript : MonoBehaviour
         Debug.Log("optionNum: " + optionNum);
         if (optionNum == 3)
         {
-
+            //StopCoroutine(Timer(10));
+            animatorArray[roundNum].SetTrigger("Angry");
+            npcNum = 4;
+            StartCoroutine(SlideOptions(true));
         }
         else if (optionArrayArrayArray[roundNum + 1][npcNum - 1][optionNum].isCorrect == false)
         {
@@ -697,6 +835,7 @@ public class DialogueScript : MonoBehaviour
             }
             else
             {
+                clickReady = true;
                 int tempNum = npcNum;
                 if (roundNum > 0 && npcNum > 0)
                 {
@@ -738,24 +877,37 @@ public class DialogueScript : MonoBehaviour
 
     IEnumerator Timer(int time)
     {
+        stopTimer = false;
+        var stopBug = false;
         timerBoxObject.SetActive(true);
         if (timeActive)
         {
             for (int timeNum = time; timeNum >= 0; timeNum--)
             {
-                //Debug.Log("Time: " + timeNum);
-                if (timeNum != 0)
+                Debug.Log("Time: " + timeNum);
+                Debug.Log(stopBug);
+                if (timeNum > 0)
                 {
+                    if (stopTimer)
+                    {
+                        Debug.Log("stopTimer is true");
+                        StopCoroutine(Timer(10));
+                        stopTimer = false;
+                        stopBug = true;
+                        break;
+                    }
                     timerObject.GetComponent<TMP_Text>().text = "Time: " + timeNum;
                     yield return new WaitForSeconds(1f);
                 }
-                //Debug.Log("Time passed");
-                else if (timeNum == 0)
+                if (timeNum <= 0 && stopBug == false)
                 {
-                    //optionNum = 3;
-                    //CheckOptions();
-                    FinishGame();
+                    Debug.Log("End of Coroutine");
+                    StopCoroutine(Timer(10));
+                    optionNum = 3;
+                    CheckOptions();
+                    //FinishGame();
                 }
+                stopBug = false;
             }
         }
         else

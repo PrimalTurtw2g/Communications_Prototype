@@ -14,7 +14,7 @@ public class PageScript : MonoBehaviour
     private TMP_Text openAndCloseButtonText;
     private int pageNum = 1;
     private int pageMin = 1;
-    private int pageMax = 3;
+    private int pageMax = 9;
     private bool isBookOpen = false;
     InputAction clickAction;
     private Vector2 previousMousePosition;
@@ -129,10 +129,12 @@ public class PageScript : MonoBehaviour
     public void ScaleUpBook()
     {
         book.transform.localScale = new Vector3(book.transform.localScale.x + 0.1f, book.transform.localScale.y + 0.1f, book.transform.localScale.z + 0.1f);
+        book.transform.position = new Vector3(book.transform.position.x - 47f, book.transform.position.y - 25f, book.transform.position.z);
     }
 
     public void ScaleDownBook()
     {
         book.transform.localScale = new Vector3(book.transform.localScale.x - 0.1f, book.transform.localScale.y - 0.1f, book.transform.localScale.z - 0.1f);
+        book.transform.position = new Vector3(book.transform.position.x + 46f, book.transform.position.y + 17f, book.transform.position.z);
     }
 }
