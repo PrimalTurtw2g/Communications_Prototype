@@ -25,15 +25,19 @@ public class DialogueScript : MonoBehaviour
     public GameObject button2_1;
     public GameObject button2_2;
     public GameObject button2_3;
+    public GameObject button2_2b;
+    public GameObject button2_3b;
     public GameObject button3_1;
     public GameObject button3_2;
     public GameObject button3_3;
+    public GameObject button3_2b;
+    public GameObject button3_3b;
     public GameObject button1;
     public GameObject button2;
     public GameObject button3;
     public GameObject[] button1Array = new GameObject[3];
-    public GameObject[] button2Array = new GameObject[3];
-    public GameObject[] button3Array = new GameObject[3];
+    public GameObject[] button2Array = new GameObject[5];
+    public GameObject[] button3Array = new GameObject[5];
     public GameObject[][] buttonArrayArray = new GameObject[3][];
 
     public GameObject highlight1_1;
@@ -42,16 +46,41 @@ public class DialogueScript : MonoBehaviour
     public GameObject highlight2_1;
     public GameObject highlight2_2;
     public GameObject highlight2_3;
+    public GameObject highlight2_2b;
+    public GameObject highlight2_3b;
     public GameObject highlight3_1;
     public GameObject highlight3_2;
     public GameObject highlight3_3;
+    public GameObject highlight3_2b;
+    public GameObject highlight3_3b;
     public GameObject highlight1;
     public GameObject highlight2;
     public GameObject highlight3;
     public GameObject[] highlight1Array = new GameObject[3];
-    public GameObject[] highlight2Array = new GameObject[3];
-    public GameObject[] highlight3Array = new GameObject[3];
+    public GameObject[] highlight2Array = new GameObject[5];
+    public GameObject[] highlight3Array = new GameObject[5];
     public GameObject[][] highlightArrayArray = new GameObject[3][];
+
+    public GameObject block1_1;
+    public GameObject block1_2;
+    public GameObject block1_3;
+    public GameObject block2_1;
+    public GameObject block2_2;
+    public GameObject block2_3;
+    public GameObject block2_2b;
+    public GameObject block2_3b;
+    public GameObject block3_1;
+    public GameObject block3_2;
+    public GameObject block3_3;
+    public GameObject block3_2b;
+    public GameObject block3_3b;
+    public GameObject block1;
+    public GameObject block2;
+    public GameObject block3;
+    public GameObject[] block1Array = new GameObject[3];
+    public GameObject[] block2Array = new GameObject[5];
+    public GameObject[] block3Array = new GameObject[5];
+    public GameObject[][] blockArrayArray = new GameObject[3][];
 
     private string sampleText;
     private string sampleText2;
@@ -195,9 +224,14 @@ public class DialogueScript : MonoBehaviour
         button2Array[0] = button2_1;
         button2Array[1] = button2_2;
         button2Array[2] = button2_3;
+        Debug.Log(button2Array.Length);
+        button2Array[3] = button2_2b;
+        button2Array[4] = button2_3b;
         button3Array[0] = button3_1;
         button3Array[1] = button3_2;
         button3Array[2] = button3_3;
+        button3Array[3] = button3_2b;
+        button3Array[4] = button3_3b;
         buttonArrayArray[0] = button1Array;
         buttonArrayArray[1] = button2Array;
         buttonArrayArray[2] = button3Array;
@@ -208,12 +242,33 @@ public class DialogueScript : MonoBehaviour
         highlight2Array[0] = highlight2_1;
         highlight2Array[1] = highlight2_2;
         highlight2Array[2] = highlight2_3;
+        highlight2Array[3] = highlight2_2b;
+        highlight2Array[4] = highlight2_3b;
         highlight3Array[0] = highlight3_1;
         highlight3Array[1] = highlight3_2;
         highlight3Array[2] = highlight3_3;
+        highlight3Array[3] = highlight3_2b;
+        highlight3Array[4] = highlight3_3b;
         highlightArrayArray[0] = highlight1Array;
         highlightArrayArray[1] = highlight2Array;
         highlightArrayArray[2] = highlight3Array;
+
+        block1Array[0] = block1_1;
+        block1Array[1] = block1_2;
+        block1Array[2] = block1_3;
+        block2Array[0] = block2_1;
+        block2Array[1] = block2_2;
+        block2Array[2] = block2_3;
+        block2Array[3] = block2_2b;
+        block2Array[4] = block2_3b;
+        block3Array[0] = block3_1;
+        block3Array[1] = block3_2;
+        block3Array[2] = block3_3;
+        block3Array[3] = block3_2b;
+        block3Array[4] = block3_3b;
+        blockArrayArray[0] = block1Array;
+        blockArrayArray[1] = block2Array;
+        blockArrayArray[2] = block3Array;
 
         animatorArray = new Animator[3];
         animatorArray[0] = corneliaAnimator;
@@ -618,9 +673,17 @@ public class DialogueScript : MonoBehaviour
     public void EndDialogue()
     {
         Debug.Log("rrrrrrrrrrrrrrrrr: " + buttonArrayArray[roundNum][npcNum - 1]);
-        buttonArrayArray[roundNum][npcNum - 1].SetActive(true);
-        highlightArrayArray[roundNum][npcNum - 1].SetActive(true);
-        timeActive = true;
+        if (buttonArrayArray[npcNum - 1].Length == 3)
+        {
+            buttonArrayArray[roundNum][npcNum - 1].SetActive(true);
+            highlightArrayArray[roundNum][npcNum - 1].SetActive(true);
+        }
+        else if (buttonArrayArray[roundNum].Length > 3)
+        {
+            buttonArrayArray[roundNum][npcNum + 1].SetActive(true);
+            highlightArrayArray[roundNum][npcNum + 1].SetActive(true);
+        }
+            timeActive = true;
         int tempNum = roundNum;
         if (roundNum > 1)
         {
@@ -657,6 +720,10 @@ public class DialogueScript : MonoBehaviour
         }
         if (textObject.GetComponent<TMP_Text>().text == textArrayArrayArray[roundNum][tempNum][0])
         {
+            buttonArrayArray[roundNum][tempNum].SetActive(false);
+            buttonArrayArray[roundNum][tempNum + 2].SetActive(true);
+            highlightArrayArray[roundNum][tempNum].SetActive(false);
+            highlightArrayArray[roundNum][tempNum + 2].SetActive(true);
             textObject.GetComponent<TMP_Text>().text = textArrayArrayArray[roundNum][tempNum][1];
             previousTextButton.SetActive(true);
             nextTextButton.SetActive(false);
@@ -668,11 +735,6 @@ public class DialogueScript : MonoBehaviour
         buttonAudioSource.Play();
         Debug.Log("roundNum: " + roundNum);
         Debug.Log("npcNum: " + npcNum);
-        /*
-        Debug.Log(textArrayArrayArray[roundNum]);
-        Debug.Log(textArrayArrayArray[roundNum][npcNum]);
-        Debug.Log(textArrayArrayArray[roundNum][npcNum][1]);
-        */
         int tempNum = npcNum;
         if (roundNum > 0)
         {
@@ -680,6 +742,10 @@ public class DialogueScript : MonoBehaviour
         }
         if (textObject.GetComponent<TMP_Text>().text == textArrayArrayArray[roundNum][tempNum][1])
         {
+            buttonArrayArray[roundNum][tempNum + 2].SetActive(false);
+            buttonArrayArray[roundNum][tempNum].SetActive(true);
+            highlightArrayArray[roundNum][tempNum + 2].SetActive(false);
+            highlightArrayArray[roundNum][tempNum].SetActive(true);
             textObject.GetComponent<TMP_Text>().text = textArrayArrayArray[roundNum][tempNum][0];
             previousTextButton.SetActive(false);
             nextTextButton.SetActive(true);
@@ -789,6 +855,7 @@ public class DialogueScript : MonoBehaviour
         isTimerActive = false;
         buttonArrayArray[roundNum][npcNum - 1].SetActive(false);
         highlightArrayArray[roundNum][npcNum - 1].SetActive(false);
+        blockArrayArray[roundNum][npcNum - 1].SetActive(false);
         //inputFieldNum++;
         buttonAudioSource.Play();
         bookObject.SetActive(false);
