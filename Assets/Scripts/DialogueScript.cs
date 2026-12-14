@@ -7,6 +7,11 @@ using UnityEngine.InputSystem;
 
 public class DialogueScript : MonoBehaviour
 {
+    public AudioSource npcSound;
+    public AudioSource npcSoundHigh;
+    public AudioSource npcSoundLow;
+    private AudioSource[] npcSoundArray = new AudioSource[3];
+
     private int[] timer1Array = new int[3];
     private int[] timer2Array = new int[3];
     private int[] timer3Array = new int[3];
@@ -204,6 +209,10 @@ public class DialogueScript : MonoBehaviour
     // Start is called before the first frame update
     void Awake()
     {
+        npcSoundArray[0] = npcSound;
+        npcSoundArray[1] = npcSoundHigh;
+        npcSoundArray[2] = npcSoundLow;
+
         timer1Array[0] = 50;
         timer1Array[1] = 100;
         timer1Array[2] = 150;
@@ -760,6 +769,7 @@ public class DialogueScript : MonoBehaviour
     // This numerator will take in an array of strings. It will loop each ""time for each string. Only when the last string is finished printing will the buttons re-enable.
     IEnumerator TextAnimation(string[] stringArray, bool isTalking)
     {
+        int ranNum2 = 0;
         textState = isTalking;
         Debug.Log("isTalking: " + isTalking);
         textIsFinished = false;
@@ -770,6 +780,20 @@ public class DialogueScript : MonoBehaviour
         {
             for (int i = 0; i < stringArray[loopNum].Length; i++)
             {
+                if (i % 4 == 0)
+                {
+                    int ranNum = Random.Range(0, 3);
+                    if (ranNum == ranNum2)
+                    {
+                        ranNum--;
+                        if (ranNum == -1)
+                        {
+                            ranNum = 2;
+                        }
+                    }
+                    npcSoundArray[ranNum].Play();
+                    ranNum2 = ranNum;
+                }
                 if (quickText)
                 {
                     displayText = stringArray[loopNum];
