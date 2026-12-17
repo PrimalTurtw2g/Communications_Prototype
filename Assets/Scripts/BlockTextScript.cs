@@ -37,9 +37,28 @@ public class BlockTextScript : MonoBehaviour
 
     private string block2_3_1 = "gemini! yeah she's the best. we";
     private string block2_3_2 = "spend most our evenings watching";
-    private string block2_3_3 = "late night TV, popcorn and hot whiskey";
+    private string block2_3_3 = "late night tv, popcorn and hot whiskey";
     private string block2_3_4 = "calms me down after a long day.";
     private string block2_3_5 = "how do you spend your evenings?";
+
+    private string block3_1_1 = "hi. my name is maurice. i study";
+    private string block3_1_2 = "music, currently in a";
+    private string block3_1_3 = "band. we play gigs now and";
+    private string block3_1_4 = "then. are you into music?";
+
+    private string block3_2_1 = "good. its a dealbreaker for";
+    private string block3_2_2 = "me if not. my total passion is";
+    private string block3_2_3 = "music, thats wy i moved here,";
+    private string block3_2_4 = "the music scene is so diverse. do";
+    private string block3_2_5 = "you have any hobbies or passions?";
+
+    private string block3_3_1 = "cool, im not one to stay";
+    private string block3_3_2 = "at home often, i try to spend my";
+    private string block3_3_3 = "weekends going club to club.";
+    private string block3_3_4 = "the nightlife here is pretty";
+    private string block3_3_5 = "vibrant, i know some good spots";
+    private string block3_3_6 = "too, i could show you if";
+    private string block3_3_7 = "you're into that?";
 
     private string[] round1_1 = new string[5];
     private string[] round1_2 = new string[4];
@@ -49,9 +68,9 @@ public class BlockTextScript : MonoBehaviour
     private string[] round2_2 = new string[6];
     private string[] round2_3 = new string[5];
 
-    private string[] round3_1 = new string[5];
+    private string[] round3_1 = new string[4];
     private string[] round3_2 = new string[5];
-    private string[] round3_3 = new string[5];
+    private string[] round3_3 = new string[7];
 
     private string[][] npc1 = new string[3][];
     private string[][] npc2 = new string[3][];
@@ -92,6 +111,24 @@ public class BlockTextScript : MonoBehaviour
         round2_3[2] = block2_3_3;
         round2_3[3] = block2_3_4;
         round2_3[4] = block2_3_5;
+
+        round3_1[0] = block3_1_1; //
+        round3_1[1] = block3_1_2;
+        round3_1[2] = block3_1_3;
+        round3_1[3] = block3_1_4;
+        round3_2[0] = block3_2_1; //
+        round3_2[1] = block3_2_2;
+        round3_2[2] = block3_2_3;
+        round3_2[3] = block3_2_4;
+        round3_2[3] = block3_2_5;
+        round3_3[0] = block3_3_1; //
+        round3_3[1] = block3_3_2;
+        round3_3[2] = block3_3_3;
+        round3_3[3] = block3_3_4;
+        round3_3[4] = block3_3_5;
+        round3_3[5] = block3_3_6;
+        round3_3[6] = block3_3_7;
+
 
         npc1[0] = round1_1;
         npc1[1] = round1_2;

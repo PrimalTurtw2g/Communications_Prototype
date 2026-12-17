@@ -890,6 +890,13 @@ public class DialogueScript : MonoBehaviour
         buttonArrayArray[roundNum][npcNum - 1].SetActive(false);
         highlightArrayArray[roundNum][npcNum - 1].SetActive(false);
         blockArrayArray[roundNum][npcNum - 1].SetActive(false);
+        if (blockArrayArray[roundNum].Length == 5 && npcNum > 1)
+        {
+            Debug.Log("5");
+            buttonArrayArray[roundNum][npcNum + 1].SetActive(false);
+            highlightArrayArray[roundNum][npcNum + 1].SetActive(false);
+            blockArrayArray[roundNum][npcNum + 1].SetActive(false);
+        }
         //inputFieldNum++;
         buttonAudioSource.Play();
         bookObject.SetActive(false);
