@@ -299,7 +299,7 @@ public class DialogueScript : MonoBehaviour
         sampleText = "hi, i’m wenda.. nice to meet you. sorry i am a bit flushed, i just ran here straight from work! so… do you have a job?";
         sampleText2 = "nice. i'm working an internship right now. takes up a lot of my time but it’s worth it.";
         sampleText2b = "whenever i have time off i just chill with my cat, she’s the best. do you like cats?";
-        sampleText3  = "gemini! yeah she’s the best. we spend most our evenings watching late night tv, popcorn and hot whiskey…";
+        sampleText3  = "gemini! yeah she’s the best. we spend most our evenings watching late night tv, popcorn and hot whiskey";
         sampleText3b = "calms me down after a long day. how do you spend your evenings?";
         corneliaText1 = "Oh, hey there! First time being here?";
         corneliaText2 = "Yeah, I guessed that, you just have that look about you.";
@@ -313,10 +313,10 @@ public class DialogueScript : MonoBehaviour
         corneliaText10 = "(Each question you are presented has one correct option, decipher them and select the right one! Or else you fail the date and move on to the next)";
         corneliaText11 = "Pb qdph lv Fruqhold. L kdyh ehhq krvwlqj wklv vshhg gdwlqj hyhqw hyhub bhdu iru wkuhh bhduv! Gr brx olnh wkh yhqxh?";
         corneliaText12 = "Jrrg wr khdu. Pb dxqw rzqv wkh sodfh, vr vkh zrxog eh kdssb wr khdu wkdw. Vr, duh brx vlqjoh?";
-        corneliaText13 = "Zkdw d shuihfw sodfh iru brx wr eh dw wkhq! Brx’uh suhwwb jrrg dw wklv, L’p lpsuhvvhg. L wklqn brx duh uhdgb wr jr, odvw txhvwlrq… zloo brx exb ph d gulqn iru ehlqj vxfk d jrrg krvw? (dqg gdwh!)";
+        corneliaText13 = "Zkdw d shuihfw sodfh iru brx wr eh dw wkhq! Brx’uh suhwwb jrrg dw wklv, L’p lpsuhvvhg. L wklqn brx duh uhdgb wr jr, odvw txhvwlrq… zloo brx exb ph d gulqn iru ehlqj vxfk d jrrg krvw?     (dqg gdwh!)";
         morsecodeText1 = "hi. the name is maurice. i study music, currently in a band. we play gigs now and then. are you into music?";
         morsecodeText2 = "good. its a dealbreaker for me if not. my total passion is music, that’s why i moved here,";
-        morsecodeText3 = " the music scene is so diverse. do you have any hobbies or passions?";
+        morsecodeText3 = "the music scene is so diverse. do you have any hobbies or passions?";
         morsecodeText4 = "cool, im not one to stay at home often, i try to spend my weekends going club to club.";
         morsecodeText5 = "the nightlife here is pretty vibrant, i know some good spots too, i could show you if you’re into that?";
         npc1response1a = "I'm not a fan of Solomon. I hate chess";
@@ -457,7 +457,7 @@ public class DialogueScript : MonoBehaviour
         {
             if (clickBufferInt == 0)
             {
-                Debug.Log("Left click");
+                //Debug.Log("Left click");
                 MouseClicked();
                 StartCoroutine(ClickBuffer());
             }
@@ -632,6 +632,7 @@ public class DialogueScript : MonoBehaviour
         }
         else if (!isVisible)
         {
+            Debug.Log("End Dialogue");
             EndDialogue();
         }
     }
@@ -652,7 +653,7 @@ public class DialogueScript : MonoBehaviour
             //Debug.Log(loopNum);
             if (loopNum > 9)
             {
-                Debug.Log("loopNum 10");
+                //Debug.Log("loopNum 10");
                 npcNum++;
                 loopNum = 0;
             }
@@ -662,13 +663,13 @@ public class DialogueScript : MonoBehaviour
                 tempNum = npcNum - 1;
             }
             loopArray = textArrayArrayArray[roundNum][tempNum];
-            Debug.Log("roundNum: " + roundNum);
-            Debug.Log("npcNum: " + npcNum);
+            //Debug.Log("roundNum: " + roundNum);
+            //Debug.Log("npcNum: " + npcNum);
             StartCoroutine(TextAnimation(loopArray, textState));
         }
         else if (!textIsFinished && clickReady)
         {
-            Debug.Log("quickText = true");
+            //Debug.Log("quickText = true");
             quickText = true;
         }
     }
@@ -681,14 +682,19 @@ public class DialogueScript : MonoBehaviour
 
     public void EndDialogue()
     {
-        Debug.Log("rrrrrrrrrrrrrrrrr: " + buttonArrayArray[roundNum][npcNum - 1]);
-        if (buttonArrayArray[npcNum - 1].Length == 3)
+        //Debug.Log("buttonArrayArray[npcNum - 1].Length: " + buttonArrayArray[npcNum - 1].Length);
+        Debug.Log("EndDialogue() roundNum: " + roundNum);
+        Debug.Log("EndDialogue() npcNum: " + npcNum);
+        Debug.Log("buttonArrayArray[roundNum].Length: " + buttonArrayArray[roundNum].Length);
+        if (buttonArrayArray[roundNum].Length == 3 || npcNum == 1)
         {
+            Debug.Log("Length = 3");
             buttonArrayArray[roundNum][npcNum - 1].SetActive(true);
             highlightArrayArray[roundNum][npcNum - 1].SetActive(true);
         }
         else if (buttonArrayArray[roundNum].Length > 3)
         {
+            Debug.Log("Length = 5");
             buttonArrayArray[roundNum][npcNum + 1].SetActive(true);
             highlightArrayArray[roundNum][npcNum + 1].SetActive(true);
         }
@@ -698,9 +704,9 @@ public class DialogueScript : MonoBehaviour
         {
             tempNum = roundNum - 1;
         }
-        Debug.Log("tempNum: " + tempNum);
-        Debug.Log("roundNum: " + roundNum);
-        Debug.Log("npcNum: " + npcNum);
+        //Debug.Log("tempNum: " + tempNum);
+        //Debug.Log("roundNum: " + roundNum);
+        //Debug.Log("npcNum: " + npcNum);
         if (textArrayArrayArray[tempNum + 1][npcNum - 1].Length > 1 && roundNum > 0)
         {
             previousTextButton.SetActive(true);
@@ -709,8 +715,8 @@ public class DialogueScript : MonoBehaviour
         timerBoxObject.SetActive(true);
         if (!isTimerActive)
         {
-            Debug.Log("Timer started");
-            Debug.Log("Timer this round: " + timerArrayArray[roundNum][npcNum - 1]);
+            //Debug.Log("Timer started");
+            //Debug.Log("Timer this round: " + timerArrayArray[roundNum][npcNum - 1]);
             StartCoroutine(Timer(timerArrayArray[roundNum][npcNum - 1]));
             timerAmount = timerArrayArray[roundNum][npcNum - 1];
         }
@@ -733,6 +739,8 @@ public class DialogueScript : MonoBehaviour
             buttonArrayArray[roundNum][tempNum + 2].SetActive(true);
             highlightArrayArray[roundNum][tempNum].SetActive(false);
             highlightArrayArray[roundNum][tempNum + 2].SetActive(true);
+            blockArrayArray[roundNum][tempNum].SetActive(false);
+            blockArrayArray[roundNum][tempNum + 2].SetActive(true);
             textObject.GetComponent<TMP_Text>().text = textArrayArrayArray[roundNum][tempNum][1];
             previousTextButton.SetActive(true);
             nextTextButton.SetActive(false);
@@ -755,6 +763,8 @@ public class DialogueScript : MonoBehaviour
             buttonArrayArray[roundNum][tempNum].SetActive(true);
             highlightArrayArray[roundNum][tempNum + 2].SetActive(false);
             highlightArrayArray[roundNum][tempNum].SetActive(true);
+            blockArrayArray[roundNum][tempNum + 2].SetActive(false);
+            blockArrayArray[roundNum][tempNum].SetActive(true);
             textObject.GetComponent<TMP_Text>().text = textArrayArrayArray[roundNum][tempNum][0];
             previousTextButton.SetActive(false);
             nextTextButton.SetActive(true);
@@ -771,7 +781,7 @@ public class DialogueScript : MonoBehaviour
     {
         int ranNum2 = 0;
         textState = isTalking;
-        Debug.Log("isTalking: " + isTalking);
+        //Debug.Log("isTalking: " + isTalking);
         textIsFinished = false;
         loopArray = stringArray;
         displayText = "";
@@ -839,9 +849,9 @@ public class DialogueScript : MonoBehaviour
                     {
                         tempNum = npcNum - 1;
                     }
-                    Debug.Log("Start round");
-                    Debug.Log("npcNum: " + npcNum);
-                    Debug.Log("roundNum: " + roundNum);
+                    //Debug.Log("Start round");
+                    //Debug.Log("npcNum: " + npcNum);
+                    //Debug.Log("roundNum: " + roundNum);
                     textObject.GetComponent<TMP_Text>().text = textArrayArrayArray[roundNum][tempNum][textArrayArrayArray[roundNum][tempNum].Length - 1];
                     StartCoroutine(SlideOptions(false));
                 }
@@ -975,8 +985,8 @@ public class DialogueScript : MonoBehaviour
         {
             for (int timeNum = time; timeNum >= 0; timeNum--)
             {
-                Debug.Log("Time: " + timeNum);
-                Debug.Log(stopBug);
+                //Debug.Log("Time: " + timeNum);
+                //Debug.Log(stopBug);
                 if (timeNum > 0)
                 {
                     if (stopTimer)

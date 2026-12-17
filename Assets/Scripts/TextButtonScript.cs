@@ -32,6 +32,7 @@ public class TextButtonScript : MonoBehaviour
             npcNum = selectedGameObject.GetComponent<TextHighlightScript>().npcNum;
             roundNum = selectedGameObject.GetComponent<TextHighlightScript>().roundNum;
             blockNum = selectedGameObject.GetComponent<TextHighlightScript>().blockNum;
+            Debug.Log("roundNum on click: " + roundNum);
             gameObject.SetActive(true);
         }
     }

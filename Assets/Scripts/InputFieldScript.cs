@@ -19,13 +19,17 @@ public class InputFieldScript : MonoBehaviour
     public void AnswerCheck()
     {
         //inputField.text = "eeeeeeeeeee";
-        Debug.Log(inputField.text);
-        Debug.Log(textButtonScript.blockNum);
-        Debug.Log(blockTextScript.answer);
+        //Debug.Log(inputField.text);
+        //Debug.Log(textButtonScript.blockNum);
+        //Debug.Log(blockTextScript.answer);
+        Debug.Log("npcNum: " + textButtonScript.npcNum);
+        Debug.Log("roundNum: " + textButtonScript.roundNum);
+        Debug.Log("blockNum: " + textButtonScript.blockNum);
         Debug.Log(blockTextScript.answer[textButtonScript.npcNum][textButtonScript.roundNum][textButtonScript.blockNum]);
-        if (inputField.text == blockTextScript.answer[textButtonScript.npcNum][textButtonScript.roundNum][textButtonScript.blockNum])
+        string textLower = inputField.text.ToLower();
+        if (textLower == blockTextScript.answer[textButtonScript.npcNum][textButtonScript.roundNum][textButtonScript.blockNum])
         {
-            Debug.Log(blockTextScript.answer[textButtonScript.npcNum][textButtonScript.roundNum][textButtonScript.blockNum]);
+            //Debug.Log(blockTextScript.answer[textButtonScript.npcNum][textButtonScript.roundNum][textButtonScript.blockNum]);
             textButtonScript.selectedGameObject.GetComponent<TextHighlightScript>().textObject.SetActive(true);
             inputField.text = "";
             textButtonScript.RightAnswer();
