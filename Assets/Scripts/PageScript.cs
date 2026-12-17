@@ -14,7 +14,7 @@ public class PageScript : MonoBehaviour
     private TMP_Text openAndCloseButtonText;
     private int pageNum = 1;
     private int pageMin = 1;
-    private int pageMax = 9;
+    private int pageMax = 6;
     private bool isBookOpen = false;
     InputAction clickAction;
     private Vector2 previousMousePosition;

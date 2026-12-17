@@ -213,15 +213,15 @@ public class DialogueScript : MonoBehaviour
         npcSoundArray[1] = npcSoundHigh;
         npcSoundArray[2] = npcSoundLow;
 
-        timer1Array[0] = 50;
-        timer1Array[1] = 100;
-        timer1Array[2] = 150;
-        timer2Array[0] = 50;
-        timer2Array[1] = 100;
-        timer2Array[2] = 150;
-        timer3Array[0] = 50;
-        timer3Array[1] = 100;
-        timer3Array[2] = 150;
+        timer1Array[0] = 300;
+        timer1Array[1] = 400;
+        timer1Array[2] = 500;
+        timer2Array[0] = 300;
+        timer2Array[1] = 400;
+        timer2Array[2] = 500;
+        timer3Array[0] = 300;
+        timer3Array[1] = 400;
+        timer3Array[2] = 500;
         timerArrayArray[0] = timer1Array;
         timerArrayArray[1] = timer2Array;
         timerArrayArray[2] = timer3Array;
